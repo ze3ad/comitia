@@ -7,7 +7,7 @@
 **A GAJILLION ZAPHAILLION percent more compositor than you asked for.**  
 Fast. Sharp. Hackable. Purple-capable. Aggressively tiling. Suspiciously alive.
 
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-c084fc?style=for-the-badge&labelColor=140c1e)](./LICENSE)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0--or--later-c084fc?style=for-the-badge&labelColor=140c1e)](./LICENSE)
 [![Wayland Native](https://img.shields.io/badge/Wayland-native-7c3aed?style=for-the-badge&labelColor=140c1e)](https://wayland.freedesktop.org/)
 [![wlroots 0.20](https://img.shields.io/badge/wlroots-0.20-8b5cf6?style=for-the-badge&labelColor=140c1e)](https://gitlab.freedesktop.org/wlroots/wlroots)
 [![scenefx](https://img.shields.io/badge/scenefx-effects-a855f7?style=for-the-badge&labelColor=140c1e)](https://github.com/wlrfx/scenefx)
@@ -347,7 +347,7 @@ Bring patches. Bring bug reports. Bring cursed but reproducible layout ideas.
 
 ## LICENSE
 
-**AGPL-3.0-or-later**. See [`LICENSE`](./LICENSE).
+**AGPL-3.0**. See [`LICENSE`](./LICENSE).
 
 Built on the shoulders of wlroots/scenefx/Wayland ecosystem giants. Upstream notices in source remain in effect where applicable.
 
