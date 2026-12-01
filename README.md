@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/comitia.svg" alt="Comitia logo" width="120" />
-</p>
-
 <h1 align="center">Comitia</h1>
 
 <p align="center">
