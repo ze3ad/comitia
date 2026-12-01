@@ -244,12 +244,12 @@ overlay_color = 0x14a57cff
 "Super+Shift+Period" = "tagmon,right"
 
 # Mouse binds
-[mousebind]
+[mousebind.default]
 "Super+BTN_LEFT" = "moveresize,curmove"
 "Super+BTN_MIDDLE" = "togglemaximizescreen,0"
 "Super+BTN_RIGHT" = "moveresize,curresize"
 
 # Axis binds
-[axisbind]
+[axisbind.default]
 "Super+UP" = "viewtoleft_have_client"
 "Super+DOWN" = "viewtoright_have_client"
