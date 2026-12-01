@@ -120,21 +120,20 @@ install_comitia() {
   # session desktop handling
   local session_dir="$PREFIX/share/wayland-sessions"
   local desktop="$session_dir/comitia.desktop"
+  local bin="$PREFIX/bin/comitia"
   $SUDO mkdir -p "$session_dir"
-  if [[ "$INIT_SYSTEM" != "systemd" ]]; then
-    log "Non-systemd init ($INIT_SYSTEM): installing plain desktop entry"
-    $SUDO tee "$desktop" >/dev/null <<EOF
+  log "Writing session desktop entry ($INIT_SYSTEM)"
+  $SUDO tee "$desktop" >/dev/null <<EOF
 [Desktop Entry]
-Encoding=UTF-8
 Name=Comitia
-DesktopNames=comitia;wlroots
 Comment=Comitia Wayland compositor
-Exec=comitia
-Icon=comitia
+Exec=$bin
+TryExec=$bin
 Type=Application
+DesktopNames=comitia;wlroots
 EOF
-  else
-    log "systemd detected: keeping shipped desktop/session target"
+  if [[ "$INIT_SYSTEM" != "systemd" ]]; then
+    log "Non-systemd init: using plain desktop entry (no systemd session target required)"
   fi
 
   log "Install complete. Config: $PREFIX/etc/comitia/config.toml or ~/.config/comitia/config.toml"
