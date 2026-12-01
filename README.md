@@ -1,38 +1,53 @@
-<h1 align="center">Comitia</h1>
+<div align="center">
 
-<p align="center">
-  A fast, configurable Wayland compositor for Linux — tiling workflows, smooth animations, hot-reload config, and custom layouts.
-</p>
+# COMITIA 
 
-<p align="center">
-  <a href="./LICENSE"><img alt="License: AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg"></a>
-  <img alt="Wayland" src="https://img.shields.io/badge/Wayland-native-4f46e5">
-  <img alt="wlroots" src="https://img.shields.io/badge/wlroots-0.20-0ea5e9">
-  <img alt="scenefx" src="https://img.shields.io/badge/scenefx-effects-8b5cf6">
-  <img alt="Language" src="https://img.shields.io/badge/language-C-111827">
-</p>
+### *the wayland compositor that woke up and chose violence (against boring desktops)*
+
+**A GAJILLION ZAPHAILLION percent more compositor than you asked for.**  
+Fast. Sharp. Hackable. Purple-capable. Aggressively tiling. Suspiciously alive.
+
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-c084fc?style=for-the-badge&labelColor=140c1e)](./LICENSE)
+[![Wayland Native](https://img.shields.io/badge/Wayland-native-7c3aed?style=for-the-badge&labelColor=140c1e)](https://wayland.freedesktop.org/)
+[![wlroots 0.20](https://img.shields.io/badge/wlroots-0.20-8b5cf6?style=for-the-badge&labelColor=140c1e)](https://gitlab.freedesktop.org/wlroots/wlroots)
+[![scenefx](https://img.shields.io/badge/scenefx-effects-a855f7?style=for-the-badge&labelColor=140c1e)](https://github.com/wlrfx/scenefx)
+[![Written in C](https://img.shields.io/badge/language-C-d8b4fe?style=for-the-badge&labelColor=140c1e)](#)
+
+<br/>
+
+<i>Comitia (Latin): an assembly. A gathering. A place where windows get their life together.</i>
+
+</div>
 
 ---
 
-## Why Comitia?
+## WHAT IS THIS THING
 
-Comitia is built for people who want a keyboard-driven Wayland desktop that feels sharp, looks good, and stays hackable. It keeps the low-level power of a C/wlroots compositor while giving you modern niceties: declarative config, live reload, scene effects, and layout control.
+**Comitia** is a keyboard-driven Wayland compositor built on **wlroots 0.20** + **scenefx**. It's for people who want their desktop to feel like a precision instrument, a neon spaceship, and a well-behaved Unix citizen all at once.
 
-> **Comitia** (Latin): an assembly/gathering — fitting for a compositor that brings windows, workspaces, and workflows into order.
+It has tiling. It has animations. It has hot reload. It has custom zone layouts. It has IPC. It has a float layout that lets you drag-spawn a terminal like you're drawing a portal to productivity.
 
-## Highlights
+It does **not** ask for permission before being cool.
 
-| Area | What you get |
+---
+
+## FEATURE DUMP (MAXIMUM VOLUME)
+
+| Domain | The Good Stuff |
 |---|---|
-| **Tiling** | Master/stack, scroller, grid, monocle, deck, center/right, vertical variants, dwindle, fair, overview |
-| **Custom Layouts** | Define your own zone-based layouts in TOML |
-| **Config** | Human-readable TOML, hot-reloaded on save |
-| **Effects** | scenefx-powered borders, shadows, blur, opacity, animations |
-| **Wayland-first** | wlroots 0.20 backend, XWayland support |
-| **Workflow** | Tags, scratchpad, rules, IPC/smsg, keyboard/mouse/gesture bindings |
-| **Install** | Cross-distro `install.sh` with OS + init detection |
+| **Layouts** | `tile`, `scroller`, `grid`, `monocle`, `deck`, `center_tile`, `right_tile`, vertical variants, `dwindle`, `fair`, `vertical_fair`, **`float`**, `overview` |
+| **Custom Layouts** | Define your own zone-based layouts in TOML. Yes, your weird ultrawide fever dream is valid. |
+| **Config** | TOML config with hot reload on save. Change it, save it, watch it happen. |
+| **Effects** | scenefx borders, shadows, blur, opacity, fade/slide/zoom-ish animation curves, layer animations |
+| **Workflow** | Tags, rules, scratchpad, overview, global windows, gaps, monitor rules, mouse/keyboard/axis binds |
+| **Wayland** | Native Wayland compositor, layer-shell support, XWayland support, portals/session files |
+| **IPC / Tools** | `smsg` for queries/dispatch/watch streams, `snag` for layer-shell notifications/messages |
+| **Input** | Keyboard, pointer, trackpad, gestures, per-device config, keymodes |
+| **Install** | Cross-distro `install.sh` with distro detection, init detection, deps/build/install flow |
 
-## Quick Install
+---
+
+## QUICK INSTALL (THE NORMAL PERSON PATH)
 
 ```bash
 git clone https://github.com/ze3ad/comitia.git
@@ -40,38 +55,41 @@ cd comitia
 ./install.sh
 ```
 
-That’s the happy path. The installer:
+The installer tries to be smart so you can be lazy:
 
-- detects your distro (`/etc/os-release`, with `ID_LIKE` fallback)
+- detects distro via `/etc/os-release` (+ `ID_LIKE` fallback)
 - installs dependencies for recognized distros
-- builds with Meson/Ninja
+- builds with Meson + Ninja
 - installs Comitia
-- detects init system (systemd/OpenRC/runit/s6/dinit/sysvinit) and installs the right session desktop behavior
+- detects init system (systemd/OpenRC/runit/s6/dinit/sysvinit)
+- installs the right session desktop behavior
 
-### Installer options
+### Installer flags
 
 ```bash
 ./install.sh --help
 ./install.sh --prefix /usr/local
-./install.sh --no-deps        # if you manage deps yourself
-./install.sh --build-only      # compile, don’t install
+./install.sh --no-deps      # you handle deps, you absolute legend
+./install.sh --build-only   # compile only, no install
 ```
 
-### Recognized distros
+### Recognized distro families
 
-| Distro family | Package manager |
+| Family | Manager |
 |---|---|
 | Arch / Artix / EndeavourOS / Manjaro | `pacman` |
 | Gentoo | `emerge` |
-| Debian / Ubuntu / Linux Mint / Pop!_OS | `apt` |
+| Debian / Ubuntu / Mint / Pop!_OS | `apt` |
 | Fedora | `dnf` |
 | Void | `xbps` |
 | openSUSE | `zypper` |
 | Alpine | `apk` |
 
-Unrecognized distro? No drama: install dependencies manually and run `./install.sh --no-deps`.
+> Unrecognized distro? Use `./install.sh --no-deps` after installing the deps below.
 
-## Manual Build
+---
+
+## MANUAL BUILD (THE "I KNOW WHAT I'M DOING" PATH)
 
 ```bash
 meson setup build --prefix=/usr/local
@@ -79,31 +97,35 @@ ninja -C build
 sudo ninja -C build install
 ```
 
-Run directly for testing:
+Test run:
 
 ```bash
 ./build/comitia -c assets/config.toml
 ```
 
-## Dependencies
+---
 
-Core build/runtime stack:
+## DEPENDENCIES
+
+Core stack:
 
 - `wlroots-0.20`
 - `scenefx-0.5`
-- `wayland`, `wayland-protocols`
+- `wayland` / `wayland-protocols`
 - `libinput`, `libxkbcommon`
 - `pixman`, `pango`, `cairo`
 - `libdrm`, `libdisplay-info`, `libliftoff`
-- `seatd`/elogind integration as needed by your distro
 - `pcre2`, `cJSON`, `hwdata`
-- `meson`, `ninja`, `pkg-config`, C compiler
+- `meson`, `ninja`, `pkg-config`, a C compiler
+- seat/session bits as your distro expects (`seatd`, elogind, etc.)
 
-> Exact package names vary by distro — `install.sh` has the known-good mapping.
+Exact package names vary by distro. `install.sh` has the known-good mappings.
 
-## Configuration
+---
 
-Comitia reads config in this order:
+## CONFIG
+
+Comitia looks for config in this order:
 
 1. `-c /path/to/config.toml`
 2. `~/.config/comitia/config.toml`
@@ -111,46 +133,82 @@ Comitia reads config in this order:
 4. `/etc/comitia/config.toml`
 5. `/etc/comitia/config.conf`
 
-Get started:
+Bootstrap:
 
 ```bash
 mkdir -p ~/.config/comitia
 cp assets/config.toml ~/.config/comitia/config.toml
 ```
 
-Edit, save, and Comitia hot-reloads. No ritual sacrifice required.
+Edit. Save. Hot reload does its thing. If something breaks, check logs and your TOML.
 
-## Default Keybinds
+---
 
-Comitia ships with sane, Super-key-first defaults.
+## DEFAULT KEYBINDS (SANITY INCLUDED)
+
+> Your local config may differ. This is the repo default vibe from `assets/config.toml`.
 
 | Key | Action |
 |---|---|
-| `Super+Return` | Terminal (`kitty`) |
-| `Super+D` | App launcher (`rofi -show drun`) |
+| `Super+Return` | Spawn terminal (`kitty`) |
+| `Super+D` | Launcher (`rofi -show drun`) |
 | `Super+Q` | Kill focused client |
 | `Super+Shift+R` | Reload config |
 | `Super+Shift+E` | Quit Comitia |
-| `Super+Left/Right/Up/Down` | Focus by direction |
-| `Super+J / Super+K` | Focus next/previous in stack |
-| `Super+Shift+Arrows` | Move/exchange client |
-| `Super+Ctrl+Arrows` | Resize client |
-| `Super+Space` | Cycle layout |
+| `Super+Left/Right/Up/Down` | Focus direction |
+| `Super+J / K` | Focus stack next/prev |
+| `Super+Shift+Arrows` | Exchange/move client |
+| `Super+Ctrl+Arrows` | Resize |
+| `Super+Space` | Switch layout |
 | `Super+F` | Toggle fullscreen |
 | `Super+Shift+F` | Toggle floating |
 | `Super+A` | Toggle maximize |
 | `Super+M` | Minimize |
 | `Super+Shift+M` | Restore minimized |
-| `Super+1..9` | Switch to tag |
+| `Super+G` | Toggle global |
+| `Super+O` | Toggle overview |
+| `Super+Equal / Minus` | Gaps +/- |
+| `Super+Shift+G` | Toggle gaps |
+| `Super+1..9` | View tag |
 | `Super+Shift+1..9` | Move client to tag |
-| `Super+Comma/Period` | Focus monitor left/right |
-| `Super+Shift+Comma/Period` | Send client to monitor left/right |
+| `Super+Comma / Period` | Focus monitor left/right |
+| `Super+Shift+Comma / Period` | Send client to monitor |
 
-Full list: [`assets/config.toml`](./assets/config.toml).
+Full source of truth: [`assets/config.toml`](./assets/config.toml)
 
-## Custom Layouts
+---
 
-This is where Comitia gets spicy. Define your own zone layout directly in TOML.
+## LAYOUTS
+
+Built-in layout roster:
+
+| Symbol | Name | Personality |
+|---:|---|---|
+| `T` | `tile` | classic, dependable, gets work done |
+| `S` | `scroller` | sideways brain energy |
+| `G` | `grid` | equal-opportunity rectangles |
+| `M` | `monocle` | one window, main character syndrome |
+| `K` | `deck` | stacked cards, tidy chaos |
+| `CT` | `center_tile` | center stage |
+| `RT` | `right_tile` | tile, but make it right |
+| `VS` | `vertical_scroller` | scroll, but tall |
+| `VT` | `vertical_tile` | tile, but tall |
+| `VG` | `vertical_grid` | grid, but tall |
+| `VK` | `vertical_deck` | deck, but tall |
+| `DW` | `dwindle` | recursive rectangle wizardry |
+| `F` | `fair` | democracy for windows |
+| `VF` | `vertical_fair` | tall democracy |
+| `FL` | `float` | freedom mode; windows float, vibes immaculate |
+
+### Float layout bonus move
+
+In **`float` layout**, right-click drag on empty space to draw a spawn region, release to spawn a `kitty` sized/placed to that region. It's like drawing a window with your mouse. Dangerous power.
+
+---
+
+## CUSTOM LAYOUTS (MAKE YOUR OWN REALITY)
+
+Define zone layouts in TOML:
 
 ```toml
 [[custom_layout]]
@@ -178,67 +236,79 @@ w = 0.25
 h = 1.0
 ```
 
-Use it in your layout cycle:
+Wire it up:
 
 ```toml
 circle_layout = ["tile", "ultrawide", "scroller", "grid"]
-```
-
-Or bind it directly:
-
-```toml
+# or
 "Super+U" = "setlayout,ultrawide"
 ```
 
-### Custom layout rules (MVP)
+Rules (MVP): relative `0.0..1.0` zones, `main` marks intent, `overflow="last"` catches extras, hot reload applies.
 
-- Zones use relative coordinates/sizes: `0.0..1.0` over the usable monitor area.
-- `main = true` marks the primary zone intent.
-- `overflow = "last"` stacks extra windows into the last zone.
-- Hot reload applies layout changes after config save.
+---
 
-## Repo Layout
+## IPC / TOOLS
+
+### `smsg`
+
+Talk to the compositor. Ask it things. Watch things. Dispatch things.
+
+```bash
+smsg get tags HDMI-A-1
+smsg watch tags HDMI-A-1
+smsg dispatch setlayout,float
+```
+
+Good for bars/scripts/status widgets. The layout widget in a Waybar setup can watch tags live instead of polling like it's 2009.
+
+### `snag`
+
+Layer-shell message/notification helper.
+
+```bash
+snag -m "Comitia is alive" -t info
+```
+
+---
+
+## REPO MAP
 
 ```text
 .
-├── assets/        # default config, desktop/session files, icons
-├── docs/          # documentation
-├── include/       # headers
-├── protocols/     # Wayland protocol XML
-├── src/           # compositor source
-├── smsg/          # IPC client/tooling
-├── snag/          # layer-shell helper
-├── install.sh     # cross-distro installer
-└── meson.build
+ assets/        # default configs, desktop/session files, icons
+ docs/          # docs
+ include/       # headers
+ protocols/     # Wayland protocol XML
+ src/           # compositor source (C, spicy)
+ smsg/          # IPC client
+ snag/          # layer-shell helper
+ install.sh     # cross-distro installer
+ meson.build
 ```
 
-## Session / Init Notes
+---
 
-- **systemd**: ships the normal desktop/session target setup.
-- **non-systemd**: installer writes a plain Wayland session desktop entry so display managers can launch Comitia cleanly.
-
-If you use a display manager, pick **Comitia** from the session list. If you run from TTY, make sure your seat/session environment is sane (`seatd`/elogind as your distro expects).
-
-## Troubleshooting
+## TROUBLESHOOTING
 
 <details>
-<summary><b>Build fails with missing wlroots/scenefx</b></summary>
+<summary><b>Build fails: missing wlroots/scenefx</b></summary>
 
-Install deps for your distro, or run `./install.sh` without `--no-deps`. Make sure `wlroots-0.20` and `scenefx-0.5` are available.
+Install deps for your distro, or let `./install.sh` handle it. Make sure `wlroots-0.20` and `scenefx-0.5` are present.
 
 </details>
 
 <details>
-<summary><b>Config changes don’t apply</b></summary>
+<summary><b>Config changes don't apply</b></summary>
 
-Check you’re editing the config Comitia actually loaded. Run with `-c /path/to/config.toml` to be explicit. Watch compositor logs for config parse errors.
+Confirm which config file is loaded. Run with `-c /path/to/config.toml`. Check compositor logs for parse errors.
 
 </details>
 
 <details>
-<summary><b>App launcher/terminal keybind does nothing</b></summary>
+<summary><b>Super+Return / Super+D does nothing</b></summary>
 
-Defaults use `kitty` and `rofi`. Change them in `config.toml`:
+Defaults assume `kitty` and `rofi`. Change them:
 
 ```toml
 "Super+Return" = "spawn,foot"
@@ -248,23 +318,45 @@ Defaults use `kitty` and `rofi`. Change them in `config.toml`:
 </details>
 
 <details>
-<summary><b>No session entry in display manager</b></summary>
+<summary><b>No Comitia session in display manager</b></summary>
 
-Ensure install prefix has the desktop file in `share/wayland-sessions/comitia.desktop` (default `/usr/local/share/wayland-sessions/` or your chosen prefix).
+Check `share/wayland-sessions/comitia.desktop` under your install prefix (`/usr/local/share/wayland-sessions/` by default).
 
 </details>
 
-## Contributing
+<details>
+<summary><b>Non-systemd session weirdness</b></summary>
 
-PRs, issues, and sharp ideas welcome.
+Make sure seat/session environment is correct for your init stack (`seatd`/elogind/dbus as needed). The installer installs a plain session desktop entry for non-systemd setups.
 
-- Keep changes focused.
+</details>
+
+---
+
+## CONTRIBUTING
+
+Bring patches. Bring bug reports. Bring cursed but reproducible layout ideas.
+
+- Keep PRs focused.
 - Match existing C style.
-- Test with `meson setup build && ninja -C build`.
-- Don’t commit secrets, generated junk, or random machine files.
+- Test build: `meson setup build && ninja -C build`.
+- Don't commit secrets/generated junk/machine-specific trash.
+- If you change behavior, update docs/config examples.
 
-## License
+---
 
-**AGPL-3.0-or-later**. See [LICENSE](./LICENSE).
+## LICENSE
 
-Comitia builds on wlroots and the broader Wayland compositor ecosystem. Where upstream notices apply in source, they remain in effect.
+**AGPL-3.0-or-later**. See [`LICENSE`](./LICENSE).
+
+Built on the shoulders of wlroots/scenefx/Wayland ecosystem giants. Upstream notices in source remain in effect where applicable.
+
+---
+
+<div align="center">
+
+### COMITIA: assemble windows. disassemble chaos.
+
+*now go rice something irresponsibly purple.*
+
+</div>
