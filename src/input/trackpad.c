@@ -1,4 +1,5 @@
 /* Trackpad gestures (swipe / pinch / hold). */
+#include "comitia/layout/canvas.h"
 #include "comitia/input/trackpad.h"
 #include "comitia/animation/client.h"
 #include "comitia/common/input-event-codes.h"
@@ -534,7 +535,7 @@ static void swipe_drive_apply_pan(Monitor *m, double offset) {
 		else
 			box.y += (int32_t)llround(offset);
 
-		wlr_scene_node_set_position(&c->scene->node, box.x, box.y);
+		canvas_apply_transform(c, box.x, box.y);
 		c->animation.current = box;
 		c->current = box;
 		client_set_clip(c, 1.0f);

@@ -1,5 +1,6 @@
 #include "comitia/animation/client.h"
 #include "comitia/animation/common.h"
+#include "comitia/layout/canvas.h"
 #include "comitia/common/server.h"
 #include "comitia/common/util.h"
 #include "comitia/draw/title-message-bar.h"
@@ -1399,7 +1400,7 @@ void fadeout_client_animation_next_tick(Client *c) {
 	int32_t y = c->animation.initial.y +
 				(c->current.y - c->animation.initial.y) * factor;
 
-	wlr_scene_node_set_position(&c->scene->node, x, y);
+	canvas_apply_transform(c, x, y);
 
 	c->animation.current = (struct wlr_box){
 		.x = x,
@@ -1457,7 +1458,7 @@ void client_animation_next_tick(Client *c) {
 	int32_t y = c->animation.initial.y +
 				(c->current.y - c->animation.initial.y) * factor;
 
-	wlr_scene_node_set_position(&c->scene->node, x, y);
+	canvas_apply_transform(c, x, y);
 	c->animation.current = (struct wlr_box){
 		.x = x,
 		.y = y,
@@ -1606,7 +1607,7 @@ void client_set_finish_geometry(Client *c) {
 	if (!c || !c->scene)
 		return;
 
-	wlr_scene_node_set_position(&c->scene->node, c->pending.x, c->pending.y);
+	canvas_apply_transform(c, c->pending.x, c->pending.y);
 	c->animation.current = c->animainit_geom = c->animation.initial =
 		c->pending = c->current = c->geom;
 	client_set_clip(c, 1.0);
@@ -1631,7 +1632,7 @@ void client_animation_set_progress(Client *c, double p) {
 	int32_t x = (int32_t)llround(from->x + (to->x - from->x) * p);
 	int32_t y = (int32_t)llround(from->y + (to->y - from->y) * p);
 
-	wlr_scene_node_set_position(&c->scene->node, x, y);
+	canvas_apply_transform(c, x, y);
 	c->animation.current = (struct wlr_box){
 		.x = x,
 		.y = y,
@@ -1841,7 +1842,7 @@ void resize(Client *c, struct wlr_box geo, ResizeOpts opts) {
 		c->need_output_flush = false;
 		c->animainit_geom = c->current = c->pending = c->animation.current =
 			c->geom;
-		wlr_scene_node_set_position(&c->scene->node, c->geom.x, c->geom.y);
+		canvas_apply_transform(c, c->geom.x, c->geom.y);
 
 		client_draw_border(c, offsets);
 		client_get_clip(c, &clip);

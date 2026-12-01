@@ -1,3 +1,4 @@
+#include "comitia/layout/canvas.h"
 #include "comitia/workspace_overview/workspace_overview_internal.h"
 
 bool wsov_create_drop_indicator(void) {
@@ -456,7 +457,7 @@ static void wsov_set_drop_animation_geometry(Client *c, struct wsov_cell *cell,
 	c->is_pending_open_animation = false;
 	c->animation.current = c->current = c->pending = c->animainit_geom =
 		c->animation.initial = target;
-	wlr_scene_node_set_position(&c->scene->node, target.x, target.y);
+	canvas_apply_transform(c, target.x, target.y);
 }
 
 void wsov_finish_drop(double x, double y) {

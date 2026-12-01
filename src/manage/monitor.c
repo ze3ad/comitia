@@ -1,4 +1,5 @@
 #include "comitia/manage/monitor.h"
+#include "comitia/layout/canvas.h"
 #include "comitia/animation/client.h"
 #include "comitia/animation/common.h"
 #include "comitia/animation/layer.h"
@@ -986,6 +987,7 @@ void handle_output_destroy(struct wl_listener *listener, void *data) {
 	wlr_color_transform_unref(m->icc_transform);
 	m->icc_transform = NULL;
 	wlr_output_state_finish(&m->pending);
+	canvas_cleanup_monitor(m);
 	free(m->pertag);
 	free(m);
 }

@@ -1,4 +1,5 @@
 #include "comitia/input/pointer.h"
+#include "comitia/layout/canvas.h"
 #include "comitia/animation/client.h"
 #include "comitia/common/input-event-codes.h"
 #include "comitia/common/log.h"
@@ -1432,6 +1433,7 @@ void pointer_process_motion(uint32_t time, struct wlr_input_device *device,
 		}
 	}
 
+	if (canvas_spawnregion_active()) { canvas_spawnregion_update(); return; }
 	if (server.cursor_mode == CurPressed && !server.seat->drag &&
 		surface != server.seat->pointer_state.focused_surface &&
 		toplevel_from_wlr_surface(server.seat->pointer_state.focused_surface,
@@ -1957,6 +1959,11 @@ bool pointer_process_button_press(struct wlr_pointer_button_event *event) {
 			pending_kill_client(c);
 			return true;
 		}
+		if (canvas_mode_active && !server.selected_monitor->isoverview && event->button == BTN_RIGHT && !c && !bar) {
+			canvas_spawnregion_begin();
+			server.cursor_mode = CurPressed;
+			return true;
+		}
 
 		if (bar && !bar->is_tab && bar->node_data &&
 			event->button == BTN_LEFT) {
@@ -2023,6 +2030,7 @@ bool pointer_process_button_press(struct wlr_pointer_button_event *event) {
 		}
 		break;
 	case WL_POINTER_BUTTON_STATE_RELEASED:
+		if (canvas_spawnregion_active()) { canvas_spawnregion_finish(); server.cursor_mode = CurNormal; return true; }
 		route_to_wsov_layer = wsov_direct_layer_pointer_pressed;
 		wsov_direct_layer_pointer_pressed = false;
 		if (!server.session_locked && wsov_active && !route_to_wsov_layer)

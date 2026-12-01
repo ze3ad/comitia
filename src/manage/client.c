@@ -1,3 +1,4 @@
+#include "comitia/layout/canvas.h"
 #include "comitia/manage/client.h"
 #include "comitia/animation/client.h"
 #include "comitia/common/input-event-codes.h"
@@ -2065,7 +2066,7 @@ bool client_init_unmanaged(Client *c) {
 		fix_xwayland_coordinate(&geo);
 		struct wlr_box xgeo = geo;
 		xwayland_logical_to_x11(&xgeo, c->xwayland_scale);
-		wlr_scene_node_set_position(&c->scene->node, geo.x, geo.y);
+		canvas_apply_transform(c, geo.x, geo.y);
 		wlr_xwayland_surface_configure(c->surface.xwayland, xgeo.x, xgeo.y,
 									   xgeo.width, xgeo.height);
 		/*
@@ -2090,15 +2091,10 @@ bool client_init_unmanaged(Client *c) {
 void client_set_xwayland(Client *c) {
 	if (client_is_x11(c)) {
 #ifdef XWAYLAND
-		/* c->mon is only determined after applyrules/setmon; apply XWayland
-		 * scaling here. overview_backup_geom is snapshotted from the logical
-		 * geometry in handle_client_map before any layout runs; do not
-		 * overwrite it with transient arranged geometry here, otherwise X11
-		 * windows mapped while in overview, and terminals restored after a
-		 * swallowed X11 window closes, keep a stale tiny overview card. */
 		xwayland_apply_scale(c);
 #endif
 	}
+	canvas_on_client_map(c);
 }
 bool xwayland_scene_buffer_point_accepts_input(struct wlr_scene_buffer *buffer,
 											   double *sx, double *sy) {
@@ -5014,7 +5010,7 @@ void handle_xwayland_surface_request_configure(struct wl_listener *listener,
 	if (client_is_unmanaged(c)) {
 		struct wlr_box xgeo = new_geo;
 		xwayland_logical_to_x11(&xgeo, c->xwayland_scale);
-		wlr_scene_node_set_position(&c->scene->node, new_geo.x, new_geo.y);
+		canvas_apply_transform(c, new_geo.x, new_geo.y);
 		wlr_xwayland_surface_configure(c->surface.xwayland, xgeo.x, xgeo.y,
 									   xgeo.width, xgeo.height);
 		return;
@@ -5187,7 +5183,7 @@ void handle_xwayland_surface_set_geometry(struct wl_listener *listener,
 	/* xwayland->x/y are X11 physical sizes; convert back to Wayland logical
 	 * coordinates. */
 	xwayland_x11_to_logical(&geo, c->xwayland_scale);
-	wlr_scene_node_set_position(&c->scene->node, geo.x, geo.y);
+	canvas_apply_transform(c, geo.x, geo.y);
 }
 
 #endif

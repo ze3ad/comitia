@@ -17,6 +17,7 @@
 #include "comitia/layout/dwindle.h"
 #include "comitia/layout/layout.h"
 #include "comitia/layout/custom.h"
+#include "comitia/layout/canvas.h"
 #include "comitia/layout/overview.h"
 #include "comitia/layout/scroll.h"
 #include "comitia/layout/tag_ratio.h"
@@ -959,6 +960,10 @@ int32_t restore_minimized(const Arg *arg) {
 }
 
 int32_t set_layout(const Arg *arg) {
+	if (!server.selected_monitor) return 0;
+	const char *name = arg ? (const char*)arg->v : NULL;
+	if (name && (strcmp(name,"infinite")==0||strcmp(name,"canvas")==0)) { canvas_mode_active=true; arrange(server.selected_monitor,true,false); printstatus(IPC_WATCH_ARRANGGE); return 1; }
+	canvas_mode_active=false;
 	int32_t jk;
 	if (!server.selected_monitor || !arg || !arg->v)
 		return 0;
