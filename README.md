@@ -271,4 +271,4 @@ PRs, issues, and sharp ideas welcome.
 
 **AGPL-3.0-or-later**. See [LICENSE](./LICENSE).
 
-Comitia builds on the wlroots/dwl/Mango compositor ecosystem lineage. Where upstream notices apply in source, they remain in effect.
+Comitia builds on wlroots and the broader Wayland compositor ecosystem. Where upstream notices apply in source, they remain in effect.
