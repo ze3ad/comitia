@@ -49,10 +49,10 @@ install_deps() {
   [[ $RUN_DEPS -eq 1 ]] || { log "Skipping deps"; return; }
   case "$OS_ID" in
     arch|artix|endeavouros|manjaro)
-      $SUDO pacman -S --needed --noconfirm base-devel dev-build/meson dev-build/ninja pkgconf wayland wlroots0.20 libinput libxkbcommon pixman pango cairo libdrm libdisplay-info libliftoff hwdata seatd pcre2 cjson scenefx wayland-protocols
+      $SUDO pacman -S --needed --noconfirm base-devel meson ninja pkgconf wayland wlroots0.20 libinput libxkbcommon pixman pango cairo libdrm libdisplay-info libliftoff hwdata seatd pcre2 cjson scenefx wayland-protocols
       ;;
     gentoo)
-      $SUDO emerge -g --noreplace meson ninja pkgconf dev-libs/wayland gui-libs/wlroots gui-libs/scenefx dev-libs/libinput x11-libs/libxkbcommon x11-libs/pixman x11-libs/pango x11-libs/cairo x11-libs/libdrm dev-libs/libdisplay-info dev-libs/libliftoff sys-apps/hwdata sys-auth/seatd dev-libs/libpcre2 dev-libs/cJSON dev-libs/wayland-protocols
+      $SUDO emerge -g --noreplace dev-build/meson dev-build/ninja pkgconf dev-libs/wayland gui-libs/wlroots gui-libs/scenefx dev-libs/libinput x11-libs/libxkbcommon x11-libs/pixman x11-libs/pango x11-libs/cairo x11-libs/libdrm dev-libs/libdisplay-info dev-libs/libliftoff sys-apps/hwdata sys-auth/seatd dev-libs/libpcre2 dev-libs/cJSON dev-libs/wayland-protocols
       ;;
     debian|ubuntu|linuxmint|pop)
       $SUDO apt-get update
