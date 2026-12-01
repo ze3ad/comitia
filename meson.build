@@ -14,14 +14,8 @@ endif
 
 prefix = get_option('prefix')
 sysconfdir = get_option('sysconfdir')
-
-# If sysconfdir starts with prefix, strip the prefix.
-if sysconfdir.startswith(prefix) and not is_nixos
-  sysconfdir = sysconfdir.substring(prefix.length())
-  # Ensure sysconfdir is an absolute path.
-  if not sysconfdir.startswith('/')
-    sysconfdir = '/' + sysconfdir
-  endif
+if not sysconfdir.startswith('/')
+  sysconfdir = join_paths(prefix, sysconfdir)
 endif
 
 cc = meson.get_compiler('c')
