@@ -1,0 +1,8 @@
+[Desktop Entry]
+Encoding=UTF-8
+Name=Comitia
+DesktopNames=comitia;wlroots
+Comment=comitia WM
+Exec=comitia
+Icon=comitia
+Type=Application
