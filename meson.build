@@ -77,7 +77,7 @@ c_args = [
   '-DWLR_USE_UNSTABLE',
   '-D_POSIX_C_SOURCE=200809L',
   '-DVERSION="@0@"'.format(version_with_hash),
-  '-DSYSCONFDIR="@0@"'.format('/etc'),
+  '-DSYSCONFDIR="@0@"'.format(sysconfdir),
 ]
 
 if libscenefx_dep.found()
